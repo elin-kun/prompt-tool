@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,15 +11,18 @@
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
-            background: #f5f5f4; 
+            background: #f5f5f4;
         }
+
         ::-webkit-scrollbar-thumb {
-            background: #d6d3d1; 
+            background: #d6d3d1;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
-            background: #a8a29e; 
+            background: #a8a29e;
         }
 
         .transition-all-300 {
@@ -30,6 +34,7 @@
             position: relative;
             z-index: 10;
         }
+
         .step-connector {
             position: absolute;
             left: 24px;
@@ -39,37 +44,65 @@
             background-color: #e7e5e4;
             z-index: 0;
         }
+
         .last-step .step-connector {
             display: none;
         }
 
         /* Toast Animation */
         @keyframes fadeInOut {
-            0% { opacity: 0; transform: translateY(10px); }
-            10% { opacity: 1; transform: translateY(0); }
-            90% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-10px); }
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            10% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            90% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
         }
+
         .toast-visible {
             animation: fadeInOut 2s ease-in-out forwards;
         }
 
         /* Custom Details Marker Animation */
-        details > summary {
+        details>summary {
             list-style: none;
         }
-        details > summary::-webkit-details-marker {
+
+        details>summary::-webkit-details-marker {
             display: none;
         }
-        details[open] summary ~ * {
+
+        details[open] summary~* {
             animation: sweep .3s ease-in-out;
         }
+
         @keyframes sweep {
-            0%    {opacity: 0; transform: translateY(-10px)}
-            100%  {opacity: 1; transform: translateY(0)}
+            0% {
+                opacity: 0;
+                transform: translateY(-10px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
         }
     </style>
 </head>
+
 <body class="bg-stone-50 text-stone-800 font-sans selection:bg-teal-100 selection:text-teal-900">
 
     <!-- Navigation -->
@@ -80,13 +113,19 @@
                     <span class="text-2xl">✨</span>
                     <h1 class="text-xl font-bold tracking-tight text-stone-900" data-i18n="appTitle">Prompt Craft</h1>
                 </div>
-                
+
                 <div class="flex items-center gap-6">
                     <!-- Desktop Nav -->
                     <div class="hidden md:flex space-x-6 text-sm font-medium">
-                        <button onclick="scrollToSection('builder')" class="text-stone-600 hover:text-teal-600 transition-colors" data-i18n="navBuilder">Builder</button>
-                        <button onclick="scrollToSection('strategies')" class="text-stone-600 hover:text-teal-600 transition-colors" data-i18n="navStrategies">Strategies</button>
-                        <button onclick="scrollToSection('resources')" class="text-stone-600 hover:text-teal-600 transition-colors" data-i18n="navLibrary">Library</button>
+                        <button onclick="scrollToSection('builder')"
+                            class="text-stone-600 hover:text-teal-600 transition-colors"
+                            data-i18n="navBuilder">Builder</button>
+                        <button onclick="scrollToSection('strategies')"
+                            class="text-stone-600 hover:text-teal-600 transition-colors"
+                            data-i18n="navStrategies">Strategies</button>
+                        <button onclick="scrollToSection('resources')"
+                            class="text-stone-600 hover:text-teal-600 transition-colors"
+                            data-i18n="navLibrary">Library</button>
                     </div>
 
                     <!-- Language Switcher -->
@@ -94,23 +133,35 @@
                         <button class="flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-teal-600">
                             🌐 <span id="currentLangLabel">English</span>
                         </button>
-                        <div class="absolute right-0 mt-2 w-32 bg-white border border-stone-200 rounded-md shadow-lg hidden group-hover:block z-50">
-                            <button onclick="changeLanguage('en')" class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">English</button>
-                            <button onclick="changeLanguage('zh')" class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">繁體中文</button>
-                            <button onclick="changeLanguage('ja')" class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">日本語</button>
+                        <div class="absolute right-0 top-full pt-2 w-32 hidden group-hover:block z-50">
+                            <div class="bg-white border border-stone-200 rounded-md shadow-lg overflow-hidden">
+                                <button onclick="changeLanguage('en')"
+                                    class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">English</button>
+                                <button onclick="changeLanguage('zh')"
+                                    class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">繁體中文</button>
+                                <button onclick="changeLanguage('ja')"
+                                    class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">日本語</button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Mobile menu button -->
-                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-2xl">≡</button>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
+                        class="md:hidden text-2xl">≡</button>
                 </div>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-stone-100 border-b border-stone-200">
             <div class="px-2 pt-2 pb-3 space-y-1">
-                <button onclick="scrollToSection('builder')" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left" data-i18n="navBuilder">Builder</button>
-                <button onclick="scrollToSection('strategies')" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left" data-i18n="navStrategies">Strategies</button>
-                <button onclick="scrollToSection('resources')" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left" data-i18n="navLibrary">Library</button>
+                <button onclick="scrollToSection('builder')"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left"
+                    data-i18n="navBuilder">Builder</button>
+                <button onclick="scrollToSection('strategies')"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left"
+                    data-i18n="navStrategies">Strategies</button>
+                <button onclick="scrollToSection('resources')"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left"
+                    data-i18n="navLibrary">Library</button>
             </div>
         </div>
     </nav>
@@ -121,56 +172,73 @@
         <!-- Hero Section -->
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-6">
-                <div class="inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-bold uppercase tracking-wide" data-i18n="heroBadge">For Non-Developers</div>
+                <div class="inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-bold uppercase tracking-wide"
+                    data-i18n="heroBadge">For Non-Developers</div>
                 <h2 class="text-4xl sm:text-5xl font-extrabold text-stone-900 leading-tight">
-                    <span data-i18n="heroTitle">Unlock the Power of</span> <br><span class="text-teal-600" data-i18n="heroTitleHighlight">Generative AI</span>
+                    <span data-i18n="heroTitle">Unlock the Power of</span> <br><span class="text-teal-600"
+                        data-i18n="heroTitleHighlight">Generative AI</span>
                 </h2>
                 <p class="text-lg text-stone-600 leading-relaxed" data-i18n="heroDesc">
-                    You don't need to know Python to master AI. "Prompt Engineering" is simply the art of clear communication. Whether you are a marketer, writer, or analyst, the resources below will translate technical jargon into practical power.
+                    You don't need to know Python to master AI. "Prompt Engineering" is simply the art of clear
+                    communication. Whether you are a marketer, writer, or analyst, the resources below will translate
+                    technical jargon into practical power.
                 </p>
                 <div class="flex gap-4">
-                    <button onclick="scrollToSection('resources')" class="px-6 py-3 bg-stone-900 text-white font-medium rounded-lg hover:bg-stone-700 transition-all shadow-md" data-i18n="btnExplore">
+                    <button onclick="scrollToSection('resources')"
+                        class="px-6 py-3 bg-stone-900 text-white font-medium rounded-lg hover:bg-stone-700 transition-all shadow-md"
+                        data-i18n="btnExplore">
                         Explore Resources
                     </button>
-                    <button onclick="scrollToSection('builder')" class="px-6 py-3 bg-white border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-100 transition-all" data-i18n="btnBuilder">
+                    <button onclick="scrollToSection('builder')"
+                        class="px-6 py-3 bg-white border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-100 transition-all"
+                        data-i18n="btnBuilder">
                         Try the Builder
                     </button>
                 </div>
             </div>
-            
+
             <!-- Visualization: How It Works -->
             <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-4 opacity-5 text-9xl select-none pointer-events-none">⚙️</div>
                 <h3 class="text-lg font-bold text-stone-800 mb-6" data-i18n="guideTitle">How to use this tool</h3>
-                
+
                 <div class="space-y-6 relative">
                     <!-- Step 1 -->
                     <div class="step-card flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 font-bold text-xl border-4 border-white shadow-sm z-10">1</div>
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 font-bold text-xl border-4 border-white shadow-sm z-10">
+                            1</div>
                         <div class="step-connector"></div>
                         <div class="pt-1">
                             <h4 class="font-bold text-stone-900" data-i18n="guideStep1Title">Fill the Blanks</h4>
-                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep1Desc">Enter your role, task, and context in the Builder.</p>
+                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep1Desc">Enter your role, task, and
+                                context in the Builder.</p>
                         </div>
                     </div>
 
                     <!-- Step 2 -->
                     <div class="step-card flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center text-stone-600 font-bold text-xl border-4 border-white shadow-sm z-10">2</div>
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center text-stone-600 font-bold text-xl border-4 border-white shadow-sm z-10">
+                            2</div>
                         <div class="step-connector"></div>
                         <div class="pt-1">
                             <h4 class="font-bold text-stone-900" data-i18n="guideStep2Title">Auto-Assembly</h4>
-                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep2Desc">Watch as we structure your inputs into a professional format.</p>
+                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep2Desc">Watch as we structure your
+                                inputs into a professional format.</p>
                         </div>
                     </div>
 
                     <!-- Step 3 -->
                     <div class="step-card last-step flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 bg-stone-800 rounded-full flex items-center justify-center text-white font-bold text-xl border-4 border-white shadow-sm z-10">3</div>
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-stone-800 rounded-full flex items-center justify-center text-white font-bold text-xl border-4 border-white shadow-sm z-10">
+                            3</div>
                         <div class="step-connector"></div>
                         <div class="pt-1">
                             <h4 class="font-bold text-stone-900" data-i18n="guideStep3Title">Copy & Paste</h4>
-                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep3Desc">Copy the final result to ChatGPT, Claude, or Gemini.</p>
+                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep3Desc">Copy the final result to
+                                ChatGPT, Claude, or Gemini.</p>
                         </div>
                     </div>
                 </div>
@@ -180,9 +248,12 @@
         <!-- Section 1: The Anatomy of a Prompt (Builder) -->
         <section id="builder" class="scroll-mt-24">
             <div class="text-center max-w-3xl mx-auto mb-10">
-                <h2 class="text-3xl font-bold text-stone-900 mb-4" data-i18n="builderTitle">The Anatomy of a Perfect Prompt</h2>
+                <h2 class="text-3xl font-bold text-stone-900 mb-4" data-i18n="builderTitle">The Anatomy of a Perfect
+                    Prompt</h2>
                 <p class="text-stone-600" data-i18n="builderDesc">
-                    A great prompt isn't magic; it's a formula. Most failed prompts lack one of these four pillars. Use the interactive builder below to see how adding Context, Persona, and Constraints transforms a basic request into a professional output.
+                    A great prompt isn't magic; it's a formula. Most failed prompts lack one of these four pillars. Use
+                    the interactive builder below to see how adding Context, Persona, and Constraints transforms a basic
+                    request into a professional output.
                 </p>
             </div>
 
@@ -191,64 +262,109 @@
                 <div class="lg:col-span-5 space-y-4">
                     <!-- Core Info Block (Always Visible) -->
                     <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4 relative z-10">
-                        <h3 class="font-bold text-stone-800 border-b pb-2 mb-4" data-i18n="builderFormTitle">1. Build Your Prompt</h3>
+                        <h3 class="font-bold text-stone-800 border-b pb-2 mb-4" data-i18n="builderFormTitle">1. Build
+                            Your Prompt</h3>
                         <!-- Persona -->
                         <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelPersona">🎭 Persona (Who)</label>
-                            <input type="text" id="inputPersona" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
-                            <p class="text-xs text-stone-400 mt-1" data-i18n="helpPersona">Assign a role to set the tone and expertise level.</p>
+                            <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelPersona">🎭
+                                Persona (Who)</label>
+                            <input type="text" id="inputPersona"
+                                class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
+                            <p class="text-xs text-stone-400 mt-1" data-i18n="helpPersona">Assign a role to set the tone
+                                and expertise level.</p>
                         </div>
 
                         <!-- Task -->
                         <div>
-                            <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelTask">⚡ Task (What)</label>
-                            <input type="text" id="inputTask" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
-                            <p class="text-xs text-stone-400 mt-1" data-i18n="helpTask">The core action you want the AI to perform.</p>
+                            <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelTask">⚡ Task
+                                (What)</label>
+                            <input type="text" id="inputTask"
+                                class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
+                            <p class="text-xs text-stone-400 mt-1" data-i18n="helpTask">The core action you want the AI
+                                to perform.</p>
                         </div>
                     </div>
 
                     <!-- Collapsible: Context & Background -->
-                    <details class="group bg-white rounded-xl border border-stone-200 shadow-sm open:ring-2 open:ring-teal-500/20 transition-all duration-300">
-                        <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-stone-700 hover:text-teal-700 hover:bg-stone-50 rounded-xl transition-colors select-none">
+                    <details
+                        class="group bg-white rounded-xl border border-stone-200 shadow-sm open:ring-2 open:ring-teal-500/20 transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-4 cursor-pointer font-medium text-stone-700 hover:text-teal-700 hover:bg-stone-50 rounded-xl transition-colors select-none">
                             <span data-i18n="sectContext">🌍 Context & Background (Optional)</span>
                             <span class="transform group-open:rotate-180 transition-transform duration-300">▼</span>
                         </summary>
                         <div class="p-4 pt-0 border-t border-stone-100 space-y-4 mt-2">
                             <!-- Background -->
                             <div>
-                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelBackground">Background Info</label>
-                                <textarea id="inputBackground" rows="2" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
+                                <label class="block text-sm font-medium text-stone-700 mb-1"
+                                    data-i18n="labelBackground">Background Info</label>
+                                <textarea id="inputBackground" rows="2"
+                                    class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
                             </div>
                             <!-- Objective -->
                             <div>
-                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelObjective">Objective</label>
-                                <textarea id="inputObjective" rows="2" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
+                                <label class="block text-sm font-medium text-stone-700 mb-1"
+                                    data-i18n="labelObjective">Objective</label>
+                                <textarea id="inputObjective" rows="2"
+                                    class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
                             </div>
                             <!-- Custom -->
                             <div>
-                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelCustom">Additional Context</label>
-                                <textarea id="inputCustom" rows="2" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
+                                <label class="block text-sm font-medium text-stone-700 mb-1"
+                                    data-i18n="labelCustom">Additional Context</label>
+                                <textarea id="inputCustom" rows="2"
+                                    class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
                             </div>
                         </div>
                     </details>
 
                     <!-- Collapsible: Format & Examples -->
-                    <details class="group bg-white rounded-xl border border-stone-200 shadow-sm open:ring-2 open:ring-teal-500/20 transition-all duration-300">
-                        <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-stone-700 hover:text-teal-700 hover:bg-stone-50 rounded-xl transition-colors select-none">
+                    <details
+                        class="group bg-white rounded-xl border border-stone-200 shadow-sm open:ring-2 open:ring-teal-500/20 transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-4 cursor-pointer font-medium text-stone-700 hover:text-teal-700 hover:bg-stone-50 rounded-xl transition-colors select-none">
                             <span data-i18n="sectRefine">✨ Format & Examples (Optional)</span>
                             <span class="transform group-open:rotate-180 transition-transform duration-300">▼</span>
                         </summary>
                         <div class="p-4 pt-0 border-t border-stone-100 space-y-4 mt-2">
                             <!-- Format -->
                             <div>
-                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelFormat">📏 Format (How)</label>
-                                <input type="text" id="inputFormat" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelFormat">📏
+                                    Format (How)</label>
+                                <input type="text" id="inputFormat"
+                                    class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
                             </div>
                             <!-- Examples -->
                             <div>
-                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelExamples">📚 Examples (Few-Shot)</label>
-                                <textarea id="inputExamples" rows="3" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all bg-stone-50"></textarea>
-                                <p class="text-xs text-stone-400 mt-1" data-i18n="helpExamples">Provide 1-2 examples of input -> output.</p>
+                                <label class="block text-sm font-medium text-stone-700 mb-1"
+                                    data-i18n="labelExamples">📚 Examples (Few-Shot)</label>
+                                <textarea id="inputExamples" rows="3"
+                                    class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all bg-stone-50"></textarea>
+                                <p class="text-xs text-stone-400 mt-1" data-i18n="helpExamples">Provide 1-2 examples of
+                                    input -> output.</p>
+                            </div>
+
+                            <!-- Negative Constraints -->
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelNegative">⛔
+                                    Negative Constraints (Avoid)</label>
+                                <textarea id="inputNegative" rows="2"
+                                    class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:red-500 focus:outline-none transition-all bg-red-50"></textarea>
+                                <p class="text-xs text-stone-400 mt-1" data-i18n="helpNegative">Things the AI should NOT
+                                    do.</p>
+                            </div>
+
+                            <!-- Chain of Thought -->
+                            <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                                <div class="flex items-center h-5">
+                                    <input type="checkbox" id="inputCoT"
+                                        class="w-4 h-4 text-teal-600 border-stone-300 rounded focus:ring-teal-500">
+                                </div>
+                                <div class="ml-2 text-sm">
+                                    <label for="inputCoT" class="font-medium text-stone-700 select-none cursor-pointer"
+                                        data-i18n="labelCoT">🧠 Enable Chain of Thought</label>
+                                    <p class="text-stone-500 text-xs">Forces the AI to think step-by-step.</p>
+                                </div>
                             </div>
                         </div>
                     </details>
@@ -258,23 +374,28 @@
                 <!-- KEY FIX: Added lg:h-[calc(100vh-8rem)] to force full viewport height on desktop -->
                 <div class="lg:col-span-7 lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
                     <!-- KEY FIX: h-full ensures this container fills the calculated height -->
-                    <div class="bg-stone-900 text-stone-100 p-6 rounded-xl shadow-lg flex flex-col h-full relative overflow-hidden min-h-[500px]">
-                        
+                    <div
+                        class="bg-stone-900 text-stone-100 p-6 rounded-xl shadow-lg flex flex-col h-full relative overflow-hidden min-h-[500px]">
+
                         <!-- Header with Title ONLY (Fixed Height) -->
                         <div class="flex-shrink-0 flex justify-between items-start mb-4 z-10 relative">
-                            <h3 class="font-bold text-stone-400 text-sm uppercase tracking-wider mt-1" data-i18n="outputTitle">Your Assembled Prompt</h3>
+                            <h3 class="font-bold text-stone-400 text-sm uppercase tracking-wider mt-1"
+                                data-i18n="outputTitle">Your Assembled Prompt</h3>
                         </div>
-                        
+
                         <!-- Scrollable Content (Flex Grow) -->
                         <!-- KEY FIX: Removed max-h, let flex-grow and overflow-y-auto handle height -->
-                        <div class="flex-grow font-mono text-lg space-y-4 overflow-y-auto custom-scroll pr-2 relative z-10">
+                        <div
+                            class="flex-grow font-mono text-lg space-y-4 overflow-y-auto custom-scroll pr-2 relative z-10">
                             <div id="outputBlock" class="leading-relaxed pb-4">
-                                <span class="text-stone-500 italic" data-i18n="outputPlaceholder">Start typing on the left to see your prompt build here...</span>
+                                <span class="text-stone-500 italic" data-i18n="outputPlaceholder">Start typing on the
+                                    left to see your prompt build here...</span>
                             </div>
                         </div>
 
                         <!-- Toast Notification -->
-                        <div id="copyToast" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-teal-500 text-white px-6 py-3 rounded-lg shadow-xl text-base font-bold opacity-0 pointer-events-none transition-opacity z-50 flex items-center gap-2">
+                        <div id="copyToast"
+                            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-teal-500 text-white px-6 py-3 rounded-lg shadow-xl text-base font-bold opacity-0 pointer-events-none transition-opacity z-50 flex items-center gap-2">
                             <span>✅</span>
                             <span data-i18n="msgCopied">Copied successfully!</span>
                         </div>
@@ -289,16 +410,20 @@
                                 <!-- Score Section -->
                                 <div class="flex-grow">
                                     <div class="flex justify-between items-center mb-2">
-                                        <div class="text-xs text-stone-400" data-i18n="scoreLabel">Completeness Score</div>
+                                        <div class="text-xs text-stone-400" data-i18n="scoreLabel">Completeness Score
+                                        </div>
                                         <div id="scoreText" class="text-xs font-bold text-teal-400">0%</div>
                                     </div>
                                     <div class="w-full bg-stone-800 h-2 rounded-full">
-                                        <div id="progressBar" class="bg-teal-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                        <div id="progressBar"
+                                            class="bg-teal-500 h-2 rounded-full transition-all duration-500"
+                                            style="width: 0%"></div>
                                     </div>
                                 </div>
 
                                 <!-- Copy Button -->
-                                <button onclick="copyToClipboard()" class="flex-shrink-0 flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                                <button onclick="copyToClipboard()"
+                                    class="flex-shrink-0 flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
                                     <span>📋</span>
                                     <span data-i18n="btnCopy">Copy Prompt</span>
                                 </button>
@@ -315,20 +440,27 @@
                 <div class="p-8 border-b border-stone-100">
                     <h2 class="text-3xl font-bold text-stone-900 mb-2" data-i18n="stratTitle">Prompting Strategies</h2>
                     <p class="text-stone-600" data-i18n="stratDesc">
-                        Different tasks require different approaches. Moving from simple questions ("Zero-Shot") to providing examples ("Few-Shot") drastically improves results.
+                        Different tasks require different approaches. Moving from simple questions ("Zero-Shot") to
+                        providing examples ("Few-Shot") drastically improves results.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3">
                     <!-- Sidebar Controls -->
                     <div class="bg-stone-50 p-6 border-r border-stone-200 space-y-2">
-                        <button onclick="updateStrategy('zero')" id="btn-zero" class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium active-strategy" data-i18n="btnZero">
+                        <button onclick="updateStrategy('zero')" id="btn-zero"
+                            class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium active-strategy"
+                            data-i18n="btnZero">
                             🎯 Zero-Shot
                         </button>
-                        <button onclick="updateStrategy('few')" id="btn-few" class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium" data-i18n="btnFew">
+                        <button onclick="updateStrategy('few')" id="btn-few"
+                            class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium"
+                            data-i18n="btnFew">
                             📚 Few-Shot (Examples)
                         </button>
-                        <button onclick="updateStrategy('chain')" id="btn-chain" class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium" data-i18n="btnChain">
+                        <button onclick="updateStrategy('chain')" id="btn-chain"
+                            class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium"
+                            data-i18n="btnChain">
                             ⛓️ Chain of Thought
                         </button>
                     </div>
@@ -336,17 +468,22 @@
                     <!-- Content Area -->
                     <div class="md:col-span-2 p-8 bg-white flex flex-col justify-center">
                         <div class="h-full flex flex-col justify-center">
-                            <h3 id="stratContentTitle" class="text-2xl font-bold text-teal-700 mb-4">Zero-Shot Prompting</h3>
-                            <p id="stratContentDesc" class="text-lg text-stone-600 mb-8 leading-relaxed">Asking the AI to do something without giving any examples. Good for quick facts, bad for complex style imitation.</p>
-                            
+                            <h3 id="stratContentTitle" class="text-2xl font-bold text-teal-700 mb-4">Zero-Shot Prompting
+                            </h3>
+                            <p id="stratContentDesc" class="text-lg text-stone-600 mb-8 leading-relaxed">Asking the AI
+                                to do something without giving any examples. Good for quick facts, bad for complex style
+                                imitation.</p>
+
                             <div class="bg-stone-50 p-6 rounded-xl border border-stone-200">
                                 <div class="flex items-center gap-2 mb-3">
                                     <span class="w-3 h-3 rounded-full bg-red-400"></span>
                                     <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
                                     <span class="w-3 h-3 rounded-full bg-green-400"></span>
-                                    <span class="text-xs font-bold text-stone-400 uppercase ml-2" data-i18n="labelExample">Example</span>
+                                    <span class="text-xs font-bold text-stone-400 uppercase ml-2"
+                                        data-i18n="labelExample">Example</span>
                                 </div>
-                                <code id="stratContentExample" class="text-base text-stone-800 block font-mono bg-white p-4 rounded border border-stone-100 shadow-inner">"Write a tweet about AI."</code>
+                                <code id="stratContentExample"
+                                    class="text-base text-stone-800 block font-mono bg-white p-4 rounded border border-stone-100 shadow-inner">"Write a tweet about AI."</code>
                             </div>
                         </div>
                     </div>
@@ -357,18 +494,28 @@
         <!-- Section 3: Resource Library -->
         <section id="resources" class="scroll-mt-24">
             <div class="text-center max-w-3xl mx-auto mb-10">
-                <h2 class="text-3xl font-bold text-stone-900 mb-4" data-i18n="libTitle">The Non-Coder's Resource Library</h2>
+                <h2 class="text-3xl font-bold text-stone-900 mb-4" data-i18n="libTitle">The Non-Coder's Resource Library
+                </h2>
                 <p class="text-stone-600" data-i18n="libDesc">
-                    A curated collection of whitepapers, directories, and interactive tools specifically designed for the general public, marketers, and enthusiasts.
+                    A curated collection of whitepapers, directories, and interactive tools specifically designed for
+                    the general public, marketers, and enthusiasts.
                 </p>
             </div>
 
             <!-- Filters -->
             <div class="flex flex-wrap justify-center gap-2 mb-8">
-                <button onclick="filterResources('all')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-stone-800 text-white shadow-sm hover:bg-stone-700 transition-all" data-filter="all" data-i18n="filterAll">All</button>
-                <button onclick="filterResources('guide')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all" data-filter="guide" data-i18n="filterGuides">📚 Guides & Whitepapers</button>
-                <button onclick="filterResources('tool')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all" data-filter="tool" data-i18n="filterTools">🛠️ Tools & Directories</button>
-                <button onclick="filterResources('course')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all" data-filter="course" data-i18n="filterCourses">🎓 Courses</button>
+                <button onclick="filterResources('all')"
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-stone-800 text-white shadow-sm hover:bg-stone-700 transition-all"
+                    data-filter="all" data-i18n="filterAll">All</button>
+                <button onclick="filterResources('guide')"
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all"
+                    data-filter="guide" data-i18n="filterGuides">📚 Guides & Whitepapers</button>
+                <button onclick="filterResources('tool')"
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all"
+                    data-filter="tool" data-i18n="filterTools">🛠️ Tools & Directories</button>
+                <button onclick="filterResources('course')"
+                    class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all"
+                    data-filter="course" data-i18n="filterCourses">🎓 Courses</button>
             </div>
 
             <!-- Grid -->
@@ -382,9 +529,11 @@
     <!-- Footer -->
     <footer class="bg-stone-900 text-stone-400 py-12 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="mb-4 text-stone-200 text-lg" data-i18n="footerCredit">Created to democratize AI literacy.</p>
-            <p class="text-sm" data-i18n="footerSub">Based on concepts from Google TechAI, OpenAI Cookbook, and community best practices.</p>
-            <div class="mt-8 flex justify-center space-x-6 text-2xl grayscale opacity-50 hover:opacity-100 transition-opacity">
+            <!-- <p class="mb-4 text-stone-200 text-lg" data-i18n="footerCredit">Created to democratize AI literacy.</p> -->
+            <!-- <p class="text-sm" data-i18n="footerSub">Based on concepts from Google TechAI, OpenAI Cookbook, and
+                community best practices.</p> -->
+            <div
+                class="mt-8 flex justify-center space-x-6 text-2xl grayscale opacity-50 hover:opacity-100 transition-opacity">
                 <span>🤖</span>
                 <span>🧠</span>
                 <span>✍️</span>
@@ -397,6 +546,7 @@
         // --- Localization Data ---
         const translations = {
             en: {
+                pageTitle: "Prompt Craft: Engineering for Everyone",
                 appTitle: "Prompt Craft",
                 navBuilder: "Builder",
                 navStrategies: "Strategies",
@@ -407,7 +557,7 @@
                 heroDesc: "You don't need to know Python to master AI. \"Prompt Engineering\" is simply the art of clear communication. Whether you are a marketer, writer, or analyst, the resources below will translate technical jargon into practical power.",
                 btnExplore: "Explore Resources",
                 btnBuilder: "Try the Builder",
-                
+
                 // Visual Guide
                 guideTitle: "How to use this tool",
                 guideStep1Title: "Fill the Blanks",
@@ -420,7 +570,7 @@
                 builderTitle: "The Anatomy of a Perfect Prompt",
                 builderDesc: "A great prompt isn't magic; it's a formula. Most failed prompts lack one of these four pillars. Use the interactive builder below to see how adding Context, Persona, and Constraints transforms a basic request into a professional output.",
                 builderFormTitle: "1. Build Your Prompt",
-                
+
                 // Accordion Headers
                 sectContext: "🌍 Context & Background (Optional)",
                 sectRefine: "✨ Format & Examples (Optional)",
@@ -431,13 +581,13 @@
                 labelTask: "⚡ Task (What)",
                 helpTask: "The core action you want the AI to perform.",
                 phTask: "e.g., Write a blog post about coffee",
-                
+
                 // Builder Labels
                 labelBackground: "Background Info",
                 labelObjective: "Objective",
                 labelCustom: "Additional Context",
                 labelExamples: "📚 Examples (Few-Shot)",
-                
+
                 helpBackground: "What is the current situation or relevant history?",
                 phBackground: "e.g., I'm launching a new vegan cafe in Brooklyn.",
                 helpObjective: "Why do you need this? What is the ultimate goal?",
@@ -446,11 +596,16 @@
                 phCustom: "e.g., Avoid jargon, use an enthusiastic tone.",
                 helpExamples: "Provide 1-2 examples of input -> output.",
                 phExamples: "e.g., Input: Happy, Output: 😊 | Input: Sad, Output: 😢",
-                
+
                 labelFormat: "📏 Format (How)",
                 helpFormat: "Constraints on the output style or length.",
                 phFormat: "e.g., Bullet points, under 200 words",
-                
+
+                labelNegative: "⛔ Negative Constraints (Avoid)",
+                helpNegative: "What should the AI specifically avoid?",
+                phNegative: "e.g., Do not use markdown code blocks, do not be verbose.",
+                labelCoT: "🧠 Chain of Thought (Step-by-Step)",
+
                 outputTitle: "Your Assembled Prompt",
                 outputPlaceholder: "Start typing on the left to see your prompt build here...",
                 btnCopy: "Copy Prompt",
@@ -473,7 +628,8 @@
                 resOpen: "Open Resource"
             },
             zh: {
-                appTitle: "提示工程工藝",
+                pageTitle: "提示工程小工具：給非工程師的 AI 指南",
+                appTitle: "提示工程小工具",
                 navBuilder: "提示產生器",
                 navStrategies: "策略分析",
                 navLibrary: "資源庫",
@@ -483,7 +639,7 @@
                 heroDesc: "你不需要懂 Python 也能精通 AI。「提示工程 (Prompt Engineering)」其實就是精準溝通的藝術。無論你是行銷人員、作家還是分析師，這些資源都能將艱澀的技術術語轉化為你的實戰力。",
                 btnExplore: "探索資源",
                 btnBuilder: "試用產生器",
-                
+
                 // Visual Guide
                 guideTitle: "如何使用此工具",
                 guideStep1Title: "填寫空格",
@@ -507,13 +663,13 @@
                 labelTask: "⚡ 任務 (Task - 做什麼)",
                 helpTask: "你希望 AI 執行的核心動作。",
                 phTask: "例如：寫一篇關於咖啡的部落格文章",
-                
+
                 // Builder Labels
                 labelBackground: "背景資訊",
                 labelObjective: "目的與動機",
                 labelCustom: "其他補充",
                 labelExamples: "📚 範例 (Few-Shot)",
-                
+
                 helpBackground: "目前的現狀或相關的歷史背景是什麼？",
                 phBackground: "例如：我正在台北東區開設一家新的素食咖啡廳。",
                 helpObjective: "為什麼需要這個？最終目標是什麼？",
@@ -522,11 +678,16 @@
                 phCustom: "例如：避免使用術語，使用熱情的語氣。",
                 helpExamples: "提供 1-2 個「輸入 -> 輸出」的範例。",
                 phExamples: "例如：輸入：快樂，輸出：😊 | 輸入：悲傷，輸出：😢",
-                
+
                 labelFormat: "📏 格式 (Format - 如何呈現)",
                 helpFormat: "對輸出樣式或長度的限制。",
                 phFormat: "例如：條列式，200字以內",
-                
+
+                labelNegative: "⛔ 負向限制 (避免做什麼)",
+                helpNegative: "AI 絕對不應該做的事情。",
+                phNegative: "例如：不要使用敬語、不要輸出程式碼區塊。",
+                labelCoT: "🧠 啟動思維鏈 (一步步思考)",
+
                 outputTitle: "組合完成的提示詞",
                 outputPlaceholder: "在左側開始輸入，即時預覽你的提示詞...",
                 btnCopy: "複製 Prompt",
@@ -549,6 +710,7 @@
                 resOpen: "開啟資源"
             },
             ja: {
+                pageTitle: "プロンプト・クラフト：誰でもできるプロンプトエンジニアリング",
                 appTitle: "プロンプト・クラフト",
                 navBuilder: "ビルダー",
                 navStrategies: "戦略ガイド",
@@ -559,7 +721,7 @@
                 heroDesc: "AIを使いこなすのにPythonは不要です。「プロンプトエンジニアリング」とは、明確なコミュニケーションの技術に過ぎません。マーケター、ライター、アナリスト...誰でも使える実践的な知識を提供します。",
                 btnExplore: "リソースを見る",
                 btnBuilder: "ビルダーを試す",
-                
+
                 // Visual Guide
                 guideTitle: "このツールの使い方",
                 guideStep1Title: "空欄を埋める",
@@ -572,7 +734,7 @@
                 builderTitle: "完璧なプロンプトの解剖学",
                 builderDesc: "優れたプロンプトは魔法ではなく、公式です。失敗するプロンプトの多くは、4つの柱のいずれかが欠けています。コンテキスト、ペルソナ、制約を追加することで、基本的なリクエストがどのように変化するか体験してください。",
                 builderFormTitle: "1. プロンプトを作成",
-                
+
                 // Accordion Headers
                 sectContext: "🌍 コンテキストと背景 (任意)",
                 sectRefine: "✨ 形式と例示 (任意)",
@@ -583,13 +745,13 @@
                 labelTask: "⚡ タスク (何を)",
                 helpTask: "AIに実行させたい核となるアクション。",
                 phTask: "例：コーヒーに関するブログ記事を書く",
-                
+
                 // Builder Labels
                 labelBackground: "背景情報",
                 labelObjective: "目的・動機",
                 labelCustom: "補足情報",
                 labelExamples: "📚 例示 (Few-Shot)",
-                
+
                 helpBackground: "現在の状況や関連する経緯は何ですか？",
                 phBackground: "例：東京で新しいビーガンカフェをオープンします。",
                 helpObjective: "なぜこれが必要なのですか？最終的な目標は？",
@@ -598,11 +760,16 @@
                 phCustom: "例：専門用語を避け、熱心なトーンで。",
                 helpExamples: "AIを導くために、入力→出力の例を1〜2個提供します。",
                 phExamples: "例：入力：嬉しい、出力：😊 | 入力：悲しい、出力：😢",
-                
+
                 labelFormat: "📏 フォーマット (どのように)",
                 helpFormat: "出力スタイルや長さの制約。",
                 phFormat: "例：箇条書き、200文字以内",
-                
+
+                labelNegative: "⛔ 否定的制約 (避けるべきこと)",
+                helpNegative: "AIが絶対に行うべきではないこと。",
+                phNegative: "例：敬語を使わない、コードブロックを出力しない。",
+                labelCoT: "🧠 思考の連鎖 (ステップバイステップ)",
+
                 outputTitle: "生成されたプロンプト",
                 outputPlaceholder: "左側に入力して、プロンプトを構築しましょう...",
                 btnCopy: "プロンプトをコピー",
@@ -696,8 +863,16 @@
         let currentStrategyKey = 'zero';
 
         document.addEventListener('DOMContentLoaded', () => {
-            // Default Language
-            changeLanguage('en'); 
+            // Auto-detect Language
+            const userLang = navigator.language || navigator.userLanguage;
+            let defaultLang = 'en';
+            if (userLang) {
+                const langCode = userLang.toLowerCase();
+                if (langCode.startsWith('zh')) defaultLang = 'zh';
+                else if (langCode.startsWith('ja')) defaultLang = 'ja';
+            }
+
+            changeLanguage(defaultLang);
             setupBuilderListeners();
         });
 
@@ -712,6 +887,11 @@
                 if (t[key]) el.textContent = t[key];
             });
 
+            // 1.1 Update Page Title
+            if (t.pageTitle) {
+                document.title = t.pageTitle;
+            }
+
             // 2. Update Placeholders
             document.getElementById('inputPersona').placeholder = t.phPersona;
             document.getElementById('inputTask').placeholder = t.phTask;
@@ -719,7 +899,10 @@
             document.getElementById('inputObjective').placeholder = t.phObjective;
             document.getElementById('inputCustom').placeholder = t.phCustom;
             document.getElementById('inputFormat').placeholder = t.phFormat;
+            document.getElementById('inputCustom').placeholder = t.phCustom;
+            document.getElementById('inputFormat').placeholder = t.phFormat;
             document.getElementById('inputExamples').placeholder = t.phExamples;
+            document.getElementById('inputNegative').placeholder = t.phNegative;
 
             // 3. Update Label in Nav
             const langLabels = { en: "English", zh: "繁體中文", ja: "日本語" };
@@ -728,7 +911,7 @@
             // 4. Update Dynamic Sections
             renderResources('all');
             updateStrategy(currentStrategyKey);
-            
+
             // Re-run builder to update localized prompts (if any content exists)
             updateBuilderOutput();
         }
@@ -737,7 +920,7 @@
         function renderResources(filter) {
             const grid = document.getElementById('resourceGrid');
             grid.innerHTML = '';
-            
+
             const localizedResources = getResources(currentLang);
             const filtered = filter === 'all' ? localizedResources : localizedResources.filter(r => r.type === filter);
             const t = translations[currentLang];
@@ -763,7 +946,7 @@
 
         function filterResources(type) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                if(btn.dataset.filter === type) {
+                if (btn.dataset.filter === type) {
                     btn.classList.remove('bg-white', 'text-stone-600', 'border-stone-300');
                     btn.classList.add('bg-stone-800', 'text-white', 'border-transparent');
                 } else {
@@ -778,21 +961,21 @@
         function updateStrategy(key) {
             currentStrategyKey = key;
             const data = getStrategies(currentLang)[key];
-            
+
             const titleEl = document.getElementById('stratContentTitle');
             const descEl = document.getElementById('stratContentDesc');
             const exEl = document.getElementById('stratContentExample');
-            
-            if(titleEl) titleEl.textContent = data.title;
-            if(descEl) descEl.textContent = data.desc;
-            if(exEl) exEl.textContent = data.example;
+
+            if (titleEl) titleEl.textContent = data.title;
+            if (descEl) descEl.textContent = data.desc;
+            if (exEl) exEl.textContent = data.example;
 
             document.querySelectorAll('.strategy-btn').forEach(btn => {
                 btn.classList.remove('bg-teal-50', 'text-teal-800', 'border-teal-200');
                 btn.classList.add('border-transparent', 'text-stone-600');
             });
             const activeBtn = document.getElementById(`btn-${key}`);
-            if(activeBtn) {
+            if (activeBtn) {
                 activeBtn.classList.remove('border-transparent', 'text-stone-600');
                 activeBtn.classList.add('bg-teal-50', 'text-teal-800', 'border-teal-200');
             }
@@ -800,9 +983,14 @@
 
         // --- 3. Builder Logic ---
         function setupBuilderListeners() {
-            const inputs = ['inputPersona', 'inputTask', 'inputBackground', 'inputObjective', 'inputCustom', 'inputFormat', 'inputExamples'];
+            const inputs = ['inputPersona', 'inputTask', 'inputBackground', 'inputObjective', 'inputCustom', 'inputFormat', 'inputExamples', 'inputNegative', 'inputCoT'];
             inputs.forEach(id => {
-                document.getElementById(id).addEventListener('input', updateBuilderOutput);
+                const el = document.getElementById(id);
+                if (el.type === 'checkbox') {
+                    el.addEventListener('change', updateBuilderOutput);
+                } else {
+                    el.addEventListener('input', updateBuilderOutput);
+                }
             });
         }
 
@@ -814,90 +1002,120 @@
             const custom = document.getElementById('inputCustom').value.trim();
             const format = document.getElementById('inputFormat').value.trim();
             const examples = document.getElementById('inputExamples').value.trim();
+            const negative = document.getElementById('inputNegative').value.trim();
+            const useCoT = document.getElementById('inputCoT').checked;
 
             let outputHTML = '';
-            // Points: Persona(1), Task(1), Context(1 if any of 3), Format(1 if either format or example)
+            // Points: Persona(1), Task(1), Context(1 if any of 3), Format(1 if either format, example, negative or CoT)
             let scorePoints = 0;
 
             const p = {
-                en: { 
-                    role: "# ROLE", 
-                    bg: "# BACKGROUND", 
+                en: {
+                    role: "# ROLE",
+                    bg: "# BACKGROUND",
                     obj: "# OBJECTIVE",
                     custom: "# ADDITIONAL CONTEXT",
-                    task: "# TASK", 
-                    format: "# FORMAT", 
+                    task: "# TASK",
+                    format: "# FORMAT",
                     ex: "# EXAMPLES (FEW-SHOT)",
-                    act: "Act as a", 
+                    neg: "# CONSTRAINTS",
+                    youAre: "You are a",
                     req: "Please provide the response as:",
-                    exIntro: "Use these examples to understand the desired style:"
+                    exIntro: "Use these examples to understand the desired style:",
+                    negIntro: "Strictly avoid the following:",
+                    cot: "Let's think step by step."
                 },
-                zh: { 
-                    role: "# 角色", 
-                    bg: "# 背景資訊", 
-                    obj: "# 目的與動機", 
+                zh: {
+                    role: "# 角色",
+                    bg: "# 背景資訊",
+                    obj: "# 目的與動機",
                     custom: "# 補充資訊",
-                    task: "# 任務", 
-                    format: "# 格式", 
+                    task: "# 任務",
+                    format: "# 格式",
                     ex: "# 範例 (FEW-SHOT)",
-                    act: "請扮演", 
+                    neg: "# 限制條件",
+                    youAre: "你是一位",
                     req: "請以下列格式回答：",
-                    exIntro: "請參考以下範例以了解預期的風格："
+                    exIntro: "請參考以下範例以了解預期的風格：",
+                    negIntro: "請嚴格遵守以下限制：",
+                    cot: "讓我們一步步思考 (Let's think step by step)。"
                 },
-                ja: { 
-                    role: "# 役割", 
-                    bg: "# 背景", 
-                    obj: "# 目的", 
+                ja: {
+                    role: "# 役割",
+                    bg: "# 背景",
+                    obj: "# 目的",
                     custom: "# 補足情報",
-                    task: "# タスク", 
-                    format: "# 形式", 
+                    task: "# タスク",
+                    format: "# 形式",
                     ex: "# 例示 (FEW-SHOT)",
-                    act: "あなたは", 
+                    neg: "# 制約事項",
+                    youAre: "あなたは",
                     req: "以下の形式で回答してください：",
-                    exIntro: "以下の例を参考にスタイルを理解してください："
+                    exIntro: "以下の例を参考にスタイルを理解してください：",
+                    negIntro: "以下の事項を厳格に避けてください：",
+                    cot: "ステップバイステップで考えてください。"
                 }
             };
             const txt = p[currentLang];
 
+            // 1. Persona
             if (persona) {
-                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.role}</span>${txt.act} ${persona}.<br><br>`;
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.role}</span>${txt.youAre} ${persona}.<br><br>`;
                 scorePoints++;
             }
-            
-            // Context Logic (Combined score)
+
+            // 2. Context (Background / Objective / Custom)
             let contextAdded = false;
+
+            const wrapContext = (content) => `"""<br>${content}<br>"""`;
+
             if (background) {
-                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.bg}</span>${background}<br><br>`;
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.bg}</span>${wrapContext(background)}<br><br>`;
                 contextAdded = true;
             }
             if (objective) {
-                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.obj}</span>${objective}<br><br>`;
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.obj}</span>${wrapContext(objective)}<br><br>`;
                 contextAdded = true;
             }
             if (custom) {
-                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.custom}</span>${custom}<br><br>`;
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.custom}</span>${wrapContext(custom)}<br><br>`;
                 contextAdded = true;
             }
             if (contextAdded) scorePoints++;
 
+            // 3. Task
             if (task) {
                 outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.task}</span>${task}<br><br>`;
                 scorePoints++;
             }
 
-            // Output / Format Logic
-            let outputAdded = false;
+            // 4. Modifiers (Negative / Format / Examples / CoT)
+            let modsAdded = false;
+
+            if (negative) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.neg}</span>${txt.negIntro}<br>${negative}<br><br>`;
+                modsAdded = true;
+            }
+
             if (examples) {
-                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.ex}</span>${txt.exIntro}<br>${examples}<br><br>`;
-                outputAdded = true;
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.ex}</span>${txt.exIntro}<br>"""<br>${examples}<br>"""<br><br>`;
+                modsAdded = true;
             }
+
             if (format) {
-                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.format}</span>${txt.req} ${format}`;
-                outputAdded = true;
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.format}</span>${txt.req} ${format}<br>`;
+                modsAdded = true;
             }
-            if (outputAdded) scorePoints++;
 
+            if (useCoT) {
+                if (!format) outputHTML += `<br>`; // Spacer if no format
+                outputHTML += `<span class="text-yellow-400 font-bold block mt-2">${txt.cot}</span>`;
+                modsAdded = true;
+            }
 
+            if (modsAdded) scorePoints++;
+
+            // Render
             const outputBlock = document.getElementById('outputBlock');
             const placeholderText = translations[currentLang].outputPlaceholder;
 
@@ -910,48 +1128,52 @@
                 const score = (scorePoints / 4) * 100;
                 document.getElementById('scoreText').textContent = `${score}%`;
                 document.getElementById('progressBar').style.width = `${score}%`;
-                
+
                 const bar = document.getElementById('progressBar');
-                if(score < 50) bar.className = "bg-red-400 h-2 rounded-full transition-all duration-500";
-                else if(score < 100) bar.className = "bg-yellow-400 h-2 rounded-full transition-all duration-500";
+                if (score < 50) bar.className = "bg-red-400 h-2 rounded-full transition-all duration-500";
+                else if (score < 100) bar.className = "bg-yellow-400 h-2 rounded-full transition-all duration-500";
                 else bar.className = "bg-teal-500 h-2 rounded-full transition-all duration-500";
             }
         }
 
-        // --- 4. Copy to Clipboard ---
-        function copyToClipboard() {
+        // --- 4. Copy to Clipboard (Modern) ---
+        async function copyToClipboard() {
             const outputBlock = document.getElementById('outputBlock');
-            // We need to copy the *text* representation, respecting newlines
-            // innerText usually handles <br> as newline.
-            const textToCopy = outputBlock.innerText;
+            let textToCopy = outputBlock.innerText; // Get visible text
 
             if (!textToCopy || textToCopy.includes(translations[currentLang].outputPlaceholder)) {
-                // Nothing to copy
                 return;
             }
 
-            // Create a temporary textarea to copy from (safest cross-browser method without permissions API)
+            // Try modern API first
+            if (navigator.clipboard) {
+                try {
+                    await navigator.clipboard.writeText(textToCopy);
+                    showToast();
+                } catch (err) {
+                    console.error('Clipboard API failed', err);
+                    fallbackCopy(textToCopy);
+                }
+            } else {
+                fallbackCopy(textToCopy);
+            }
+        }
+
+        function fallbackCopy(text) {
             const textArea = document.createElement("textarea");
-            textArea.value = textToCopy;
-            
-            // Ensure it's not visible but part of the DOM
+            textArea.value = text;
             textArea.style.position = "fixed";
             textArea.style.left = "-9999px";
-            textArea.style.top = "0";
             document.body.appendChild(textArea);
-            
             textArea.focus();
             textArea.select();
-            
             try {
-                const successful = document.execCommand('copy');
-                if(successful) {
-                    showToast();
-                }
+                document.execCommand('copy');
+                showToast();
             } catch (err) {
-                console.error('Fallback: Oops, unable to copy', err);
+                console.error('Fallback copy failed', err);
+                alert('Failed to copy. Please manually select and copy.');
             }
-            
             document.body.removeChild(textArea);
         }
 
@@ -969,4 +1191,5 @@
 
     </script>
 </body>
+
 </html>
