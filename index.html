@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Craft: Engineering for Everyone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+
+        .transition-all-300 {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Step Card Styling for Visual Guide */
+        .step-card {
+            position: relative;
+            z-index: 10;
+        }
+        .step-connector {
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background-color: #e7e5e4;
+            z-index: 0;
+        }
+        .last-step .step-connector {
+            display: none;
+        }
+
+        /* Toast Animation */
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(10px); }
+            10% { opacity: 1; transform: translateY(0); }
+            90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+        .toast-visible {
+            animation: fadeInOut 2s ease-in-out forwards;
+        }
+
+        /* Custom Details Marker Animation */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .3s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur-sm border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">✨</span>
+                    <h1 class="text-xl font-bold tracking-tight text-stone-900" data-i18n="appTitle">Prompt Craft</h1>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <!-- Desktop Nav -->
+                    <div class="hidden md:flex space-x-6 text-sm font-medium">
+                        <button onclick="scrollToSection('builder')" class="text-stone-600 hover:text-teal-600 transition-colors" data-i18n="navBuilder">Builder</button>
+                        <button onclick="scrollToSection('strategies')" class="text-stone-600 hover:text-teal-600 transition-colors" data-i18n="navStrategies">Strategies</button>
+                        <button onclick="scrollToSection('resources')" class="text-stone-600 hover:text-teal-600 transition-colors" data-i18n="navLibrary">Library</button>
+                    </div>
+
+                    <!-- Language Switcher -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-teal-600">
+                            🌐 <span id="currentLangLabel">English</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-32 bg-white border border-stone-200 rounded-md shadow-lg hidden group-hover:block z-50">
+                            <button onclick="changeLanguage('en')" class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">English</button>
+                            <button onclick="changeLanguage('zh')" class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">繁體中文</button>
+                            <button onclick="changeLanguage('ja')" class="block w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">日本語</button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-2xl">≡</button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-100 border-b border-stone-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="scrollToSection('builder')" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left" data-i18n="navBuilder">Builder</button>
+                <button onclick="scrollToSection('strategies')" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left" data-i18n="navStrategies">Strategies</button>
+                <button onclick="scrollToSection('resources')" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:bg-stone-200 w-full text-left" data-i18n="navLibrary">Library</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- Hero Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-bold uppercase tracking-wide" data-i18n="heroBadge">For Non-Developers</div>
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-stone-900 leading-tight">
+                    <span data-i18n="heroTitle">Unlock the Power of</span> <br><span class="text-teal-600" data-i18n="heroTitleHighlight">Generative AI</span>
+                </h2>
+                <p class="text-lg text-stone-600 leading-relaxed" data-i18n="heroDesc">
+                    You don't need to know Python to master AI. "Prompt Engineering" is simply the art of clear communication. Whether you are a marketer, writer, or analyst, the resources below will translate technical jargon into practical power.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="scrollToSection('resources')" class="px-6 py-3 bg-stone-900 text-white font-medium rounded-lg hover:bg-stone-700 transition-all shadow-md" data-i18n="btnExplore">
+                        Explore Resources
+                    </button>
+                    <button onclick="scrollToSection('builder')" class="px-6 py-3 bg-white border border-stone-300 text-stone-700 font-medium rounded-lg hover:bg-stone-100 transition-all" data-i18n="btnBuilder">
+                        Try the Builder
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Visualization: How It Works -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 text-9xl select-none pointer-events-none">⚙️</div>
+                <h3 class="text-lg font-bold text-stone-800 mb-6" data-i18n="guideTitle">How to use this tool</h3>
+                
+                <div class="space-y-6 relative">
+                    <!-- Step 1 -->
+                    <div class="step-card flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 font-bold text-xl border-4 border-white shadow-sm z-10">1</div>
+                        <div class="step-connector"></div>
+                        <div class="pt-1">
+                            <h4 class="font-bold text-stone-900" data-i18n="guideStep1Title">Fill the Blanks</h4>
+                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep1Desc">Enter your role, task, and context in the Builder.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-card flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center text-stone-600 font-bold text-xl border-4 border-white shadow-sm z-10">2</div>
+                        <div class="step-connector"></div>
+                        <div class="pt-1">
+                            <h4 class="font-bold text-stone-900" data-i18n="guideStep2Title">Auto-Assembly</h4>
+                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep2Desc">Watch as we structure your inputs into a professional format.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-card last-step flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-stone-800 rounded-full flex items-center justify-center text-white font-bold text-xl border-4 border-white shadow-sm z-10">3</div>
+                        <div class="step-connector"></div>
+                        <div class="pt-1">
+                            <h4 class="font-bold text-stone-900" data-i18n="guideStep3Title">Copy & Paste</h4>
+                            <p class="text-sm text-stone-500 mt-1" data-i18n="guideStep3Desc">Copy the final result to ChatGPT, Claude, or Gemini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: The Anatomy of a Prompt (Builder) -->
+        <section id="builder" class="scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4" data-i18n="builderTitle">The Anatomy of a Perfect Prompt</h2>
+                <p class="text-stone-600" data-i18n="builderDesc">
+                    A great prompt isn't magic; it's a formula. Most failed prompts lack one of these four pillars. Use the interactive builder below to see how adding Context, Persona, and Constraints transforms a basic request into a professional output.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Inputs (Left Column) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Core Info Block (Always Visible) -->
+                    <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4 relative z-10">
+                        <h3 class="font-bold text-stone-800 border-b pb-2 mb-4" data-i18n="builderFormTitle">1. Build Your Prompt</h3>
+                        <!-- Persona -->
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelPersona">🎭 Persona (Who)</label>
+                            <input type="text" id="inputPersona" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
+                            <p class="text-xs text-stone-400 mt-1" data-i18n="helpPersona">Assign a role to set the tone and expertise level.</p>
+                        </div>
+
+                        <!-- Task -->
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelTask">⚡ Task (What)</label>
+                            <input type="text" id="inputTask" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
+                            <p class="text-xs text-stone-400 mt-1" data-i18n="helpTask">The core action you want the AI to perform.</p>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible: Context & Background -->
+                    <details class="group bg-white rounded-xl border border-stone-200 shadow-sm open:ring-2 open:ring-teal-500/20 transition-all duration-300">
+                        <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-stone-700 hover:text-teal-700 hover:bg-stone-50 rounded-xl transition-colors select-none">
+                            <span data-i18n="sectContext">🌍 Context & Background (Optional)</span>
+                            <span class="transform group-open:rotate-180 transition-transform duration-300">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 border-t border-stone-100 space-y-4 mt-2">
+                            <!-- Background -->
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelBackground">Background Info</label>
+                                <textarea id="inputBackground" rows="2" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
+                            </div>
+                            <!-- Objective -->
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelObjective">Objective</label>
+                                <textarea id="inputObjective" rows="2" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
+                            </div>
+                            <!-- Custom -->
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelCustom">Additional Context</label>
+                                <textarea id="inputCustom" rows="2" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all"></textarea>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Collapsible: Format & Examples -->
+                    <details class="group bg-white rounded-xl border border-stone-200 shadow-sm open:ring-2 open:ring-teal-500/20 transition-all duration-300">
+                        <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-stone-700 hover:text-teal-700 hover:bg-stone-50 rounded-xl transition-colors select-none">
+                            <span data-i18n="sectRefine">✨ Format & Examples (Optional)</span>
+                            <span class="transform group-open:rotate-180 transition-transform duration-300">▼</span>
+                        </summary>
+                        <div class="p-4 pt-0 border-t border-stone-100 space-y-4 mt-2">
+                            <!-- Format -->
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelFormat">📏 Format (How)</label>
+                                <input type="text" id="inputFormat" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all">
+                            </div>
+                            <!-- Examples -->
+                            <div>
+                                <label class="block text-sm font-medium text-stone-700 mb-1" data-i18n="labelExamples">📚 Examples (Few-Shot)</label>
+                                <textarea id="inputExamples" rows="3" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all bg-stone-50"></textarea>
+                                <p class="text-xs text-stone-400 mt-1" data-i18n="helpExamples">Provide 1-2 examples of input -> output.</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Output Visualization (Right Column) -->
+                <!-- KEY FIX: Added lg:h-[calc(100vh-8rem)] to force full viewport height on desktop -->
+                <div class="lg:col-span-7 lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
+                    <!-- KEY FIX: h-full ensures this container fills the calculated height -->
+                    <div class="bg-stone-900 text-stone-100 p-6 rounded-xl shadow-lg flex flex-col h-full relative overflow-hidden min-h-[500px]">
+                        
+                        <!-- Header with Title ONLY (Fixed Height) -->
+                        <div class="flex-shrink-0 flex justify-between items-start mb-4 z-10 relative">
+                            <h3 class="font-bold text-stone-400 text-sm uppercase tracking-wider mt-1" data-i18n="outputTitle">Your Assembled Prompt</h3>
+                        </div>
+                        
+                        <!-- Scrollable Content (Flex Grow) -->
+                        <!-- KEY FIX: Removed max-h, let flex-grow and overflow-y-auto handle height -->
+                        <div class="flex-grow font-mono text-lg space-y-4 overflow-y-auto custom-scroll pr-2 relative z-10">
+                            <div id="outputBlock" class="leading-relaxed pb-4">
+                                <span class="text-stone-500 italic" data-i18n="outputPlaceholder">Start typing on the left to see your prompt build here...</span>
+                            </div>
+                        </div>
+
+                        <!-- Toast Notification -->
+                        <div id="copyToast" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-teal-500 text-white px-6 py-3 rounded-lg shadow-xl text-base font-bold opacity-0 pointer-events-none transition-opacity z-50 flex items-center gap-2">
+                            <span>✅</span>
+                            <span data-i18n="msgCopied">Copied successfully!</span>
+                        </div>
+
+                        <!-- Decoration -->
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl z-0 pointer-events-none">❝</div>
+
+                        <!-- Footer: Score + Copy Button (Pinned to Bottom) -->
+                        <!-- KEY FIX: mt-auto and flex-shrink-0 ensure it stays at bottom -->
+                        <div class="flex-shrink-0 mt-auto pt-4 border-t border-stone-800 z-10 relative">
+                            <div class="flex items-end justify-between gap-4">
+                                <!-- Score Section -->
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <div class="text-xs text-stone-400" data-i18n="scoreLabel">Completeness Score</div>
+                                        <div id="scoreText" class="text-xs font-bold text-teal-400">0%</div>
+                                    </div>
+                                    <div class="w-full bg-stone-800 h-2 rounded-full">
+                                        <div id="progressBar" class="bg-teal-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Copy Button -->
+                                <button onclick="copyToClipboard()" class="flex-shrink-0 flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                                    <span>📋</span>
+                                    <span data-i18n="btnCopy">Copy Prompt</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Techniques Dashboard (No Charts) -->
+        <section id="strategies" class="scroll-mt-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                <div class="p-8 border-b border-stone-100">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-2" data-i18n="stratTitle">Prompting Strategies</h2>
+                    <p class="text-stone-600" data-i18n="stratDesc">
+                        Different tasks require different approaches. Moving from simple questions ("Zero-Shot") to providing examples ("Few-Shot") drastically improves results.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <!-- Sidebar Controls -->
+                    <div class="bg-stone-50 p-6 border-r border-stone-200 space-y-2">
+                        <button onclick="updateStrategy('zero')" id="btn-zero" class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium active-strategy" data-i18n="btnZero">
+                            🎯 Zero-Shot
+                        </button>
+                        <button onclick="updateStrategy('few')" id="btn-few" class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium" data-i18n="btnFew">
+                            📚 Few-Shot (Examples)
+                        </button>
+                        <button onclick="updateStrategy('chain')" id="btn-chain" class="strategy-btn w-full text-left p-4 rounded-lg border border-transparent hover:bg-white hover:shadow-sm transition-all text-stone-600 font-medium" data-i18n="btnChain">
+                            ⛓️ Chain of Thought
+                        </button>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:col-span-2 p-8 bg-white flex flex-col justify-center">
+                        <div class="h-full flex flex-col justify-center">
+                            <h3 id="stratContentTitle" class="text-2xl font-bold text-teal-700 mb-4">Zero-Shot Prompting</h3>
+                            <p id="stratContentDesc" class="text-lg text-stone-600 mb-8 leading-relaxed">Asking the AI to do something without giving any examples. Good for quick facts, bad for complex style imitation.</p>
+                            
+                            <div class="bg-stone-50 p-6 rounded-xl border border-stone-200">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                                    <span class="text-xs font-bold text-stone-400 uppercase ml-2" data-i18n="labelExample">Example</span>
+                                </div>
+                                <code id="stratContentExample" class="text-base text-stone-800 block font-mono bg-white p-4 rounded border border-stone-100 shadow-inner">"Write a tweet about AI."</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Resource Library -->
+        <section id="resources" class="scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4" data-i18n="libTitle">The Non-Coder's Resource Library</h2>
+                <p class="text-stone-600" data-i18n="libDesc">
+                    A curated collection of whitepapers, directories, and interactive tools specifically designed for the general public, marketers, and enthusiasts.
+                </p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="filterResources('all')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-stone-800 text-white shadow-sm hover:bg-stone-700 transition-all" data-filter="all" data-i18n="filterAll">All</button>
+                <button onclick="filterResources('guide')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all" data-filter="guide" data-i18n="filterGuides">📚 Guides & Whitepapers</button>
+                <button onclick="filterResources('tool')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all" data-filter="tool" data-i18n="filterTools">🛠️ Tools & Directories</button>
+                <button onclick="filterResources('course')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-stone-600 border border-stone-300 hover:bg-stone-100 transition-all" data-filter="course" data-i18n="filterCourses">🎓 Courses</button>
+            </div>
+
+            <!-- Grid -->
+            <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Content populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4 text-stone-200 text-lg" data-i18n="footerCredit">Created to democratize AI literacy.</p>
+            <p class="text-sm" data-i18n="footerSub">Based on concepts from Google TechAI, OpenAI Cookbook, and community best practices.</p>
+            <div class="mt-8 flex justify-center space-x-6 text-2xl grayscale opacity-50 hover:opacity-100 transition-opacity">
+                <span>🤖</span>
+                <span>🧠</span>
+                <span>✍️</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Implementation -->
+    <script>
+        // --- Localization Data ---
+        const translations = {
+            en: {
+                appTitle: "Prompt Craft",
+                navBuilder: "Builder",
+                navStrategies: "Strategies",
+                navLibrary: "Library",
+                heroBadge: "For Non-Developers",
+                heroTitle: "Unlock the Power of",
+                heroTitleHighlight: "Generative AI",
+                heroDesc: "You don't need to know Python to master AI. \"Prompt Engineering\" is simply the art of clear communication. Whether you are a marketer, writer, or analyst, the resources below will translate technical jargon into practical power.",
+                btnExplore: "Explore Resources",
+                btnBuilder: "Try the Builder",
+                
+                // Visual Guide
+                guideTitle: "How to use this tool",
+                guideStep1Title: "Fill the Blanks",
+                guideStep1Desc: "Enter your role, task, and context in the Builder.",
+                guideStep2Title: "Auto-Assembly",
+                guideStep2Desc: "Watch as we structure your inputs into a professional format.",
+                guideStep3Title: "Copy & Paste",
+                guideStep3Desc: "Copy the final result to ChatGPT, Claude, or Gemini.",
+
+                builderTitle: "The Anatomy of a Perfect Prompt",
+                builderDesc: "A great prompt isn't magic; it's a formula. Most failed prompts lack one of these four pillars. Use the interactive builder below to see how adding Context, Persona, and Constraints transforms a basic request into a professional output.",
+                builderFormTitle: "1. Build Your Prompt",
+                
+                // Accordion Headers
+                sectContext: "🌍 Context & Background (Optional)",
+                sectRefine: "✨ Format & Examples (Optional)",
+
+                labelPersona: "🎭 Persona (Who)",
+                helpPersona: "Assign a role to set the tone and expertise level.",
+                phPersona: "e.g., Expert Copywriter",
+                labelTask: "⚡ Task (What)",
+                helpTask: "The core action you want the AI to perform.",
+                phTask: "e.g., Write a blog post about coffee",
+                
+                // Builder Labels
+                labelBackground: "Background Info",
+                labelObjective: "Objective",
+                labelCustom: "Additional Context",
+                labelExamples: "📚 Examples (Few-Shot)",
+                
+                helpBackground: "What is the current situation or relevant history?",
+                phBackground: "e.g., I'm launching a new vegan cafe in Brooklyn.",
+                helpObjective: "Why do you need this? What is the ultimate goal?",
+                phObjective: "e.g., To attract young professionals and increase foot traffic.",
+                helpCustom: "Any specific constraints, tone guides, or extra details.",
+                phCustom: "e.g., Avoid jargon, use an enthusiastic tone.",
+                helpExamples: "Provide 1-2 examples of input -> output.",
+                phExamples: "e.g., Input: Happy, Output: 😊 | Input: Sad, Output: 😢",
+                
+                labelFormat: "📏 Format (How)",
+                helpFormat: "Constraints on the output style or length.",
+                phFormat: "e.g., Bullet points, under 200 words",
+                
+                outputTitle: "Your Assembled Prompt",
+                outputPlaceholder: "Start typing on the left to see your prompt build here...",
+                btnCopy: "Copy Prompt",
+                msgCopied: "Copied successfully!",
+                scoreLabel: "Completeness Score",
+                stratTitle: "Prompting Strategies",
+                stratDesc: "Different tasks require different approaches. Moving from simple questions (\"Zero-Shot\") to providing examples (\"Few-Shot\") drastically improves results.",
+                btnZero: "🎯 Zero-Shot",
+                btnFew: "📚 Few-Shot (Examples)",
+                btnChain: "⛓️ Chain of Thought",
+                labelExample: "Example",
+                libTitle: "The Non-Coder's Resource Library",
+                libDesc: "A curated collection of whitepapers, directories, and interactive tools specifically designed for the general public, marketers, and enthusiasts.",
+                filterAll: "All",
+                filterGuides: "📚 Guides & Whitepapers",
+                filterTools: "🛠️ Tools & Directories",
+                filterCourses: "🎓 Courses",
+                footerCredit: "Created to democratize AI literacy.",
+                footerSub: "Based on concepts from Google TechAI, OpenAI Cookbook, and community best practices.",
+                resOpen: "Open Resource"
+            },
+            zh: {
+                appTitle: "提示工程工藝",
+                navBuilder: "提示產生器",
+                navStrategies: "策略分析",
+                navLibrary: "資源庫",
+                heroBadge: "給非工程師的指南",
+                heroTitle: "釋放生成式 AI 的",
+                heroTitleHighlight: "強大潛力",
+                heroDesc: "你不需要懂 Python 也能精通 AI。「提示工程 (Prompt Engineering)」其實就是精準溝通的藝術。無論你是行銷人員、作家還是分析師，這些資源都能將艱澀的技術術語轉化為你的實戰力。",
+                btnExplore: "探索資源",
+                btnBuilder: "試用產生器",
+                
+                // Visual Guide
+                guideTitle: "如何使用此工具",
+                guideStep1Title: "填寫空格",
+                guideStep1Desc: "在產生器中輸入角色、任務和情境。",
+                guideStep2Title: "自動組裝",
+                guideStep2Desc: "看著我們將你的輸入轉化為專業的格式。",
+                guideStep3Title: "複製使用",
+                guideStep3Desc: "將結果複製到 ChatGPT、Claude 或 Gemini。",
+
+                builderTitle: "完美提示詞的解剖學",
+                builderDesc: "好的 Prompt 不是魔法，而是公式。大多數失敗的 Prompt 都缺少了這四大支柱之一。使用下方的互動產生器，看看加入情境、角色和限制條件如何將基本指令轉變為專業輸出。",
+                builderFormTitle: "1. 建構你的提示詞",
+
+                // Accordion Headers
+                sectContext: "🌍 情境與背景 (選填)",
+                sectRefine: "✨ 格式與範例 (選填)",
+
+                labelPersona: "🎭 角色 (Persona - 你是誰)",
+                helpPersona: "設定 AI 的角色以決定語氣和專業程度。",
+                phPersona: "例如：資深文案撰寫專家",
+                labelTask: "⚡ 任務 (Task - 做什麼)",
+                helpTask: "你希望 AI 執行的核心動作。",
+                phTask: "例如：寫一篇關於咖啡的部落格文章",
+                
+                // Builder Labels
+                labelBackground: "背景資訊",
+                labelObjective: "目的與動機",
+                labelCustom: "其他補充",
+                labelExamples: "📚 範例 (Few-Shot)",
+                
+                helpBackground: "目前的現狀或相關的歷史背景是什麼？",
+                phBackground: "例如：我正在台北東區開設一家新的素食咖啡廳。",
+                helpObjective: "為什麼需要這個？最終目標是什麼？",
+                phObjective: "例如：為了吸引年輕上班族並增加來客流量。",
+                helpCustom: "任何特定的限制、語氣指南或額外細節。",
+                phCustom: "例如：避免使用術語，使用熱情的語氣。",
+                helpExamples: "提供 1-2 個「輸入 -> 輸出」的範例。",
+                phExamples: "例如：輸入：快樂，輸出：😊 | 輸入：悲傷，輸出：😢",
+                
+                labelFormat: "📏 格式 (Format - 如何呈現)",
+                helpFormat: "對輸出樣式或長度的限制。",
+                phFormat: "例如：條列式，200字以內",
+                
+                outputTitle: "組合完成的提示詞",
+                outputPlaceholder: "在左側開始輸入，即時預覽你的提示詞...",
+                btnCopy: "複製 Prompt",
+                msgCopied: "複製成功！",
+                scoreLabel: "完整度評分",
+                stratTitle: "提示策略",
+                stratDesc: "不同的任務需要不同的方法。從簡單的提問（零樣本）進階到提供範例（少樣本），將大幅提升結果品質。",
+                btnZero: "🎯 零樣本 (Zero-Shot)",
+                btnFew: "📚 少樣本 (Few-Shot)",
+                btnChain: "⛓️ 思維鏈 (CoT)",
+                labelExample: "範例",
+                libTitle: "非工程師的資源圖書館",
+                libDesc: "專為大眾、行銷人員和愛好者精選的白皮書、目錄和互動工具。",
+                filterAll: "全部",
+                filterGuides: "📚 指南與白皮書",
+                filterTools: "🛠️ 工具與目錄",
+                filterCourses: "🎓 線上課程",
+                footerCredit: "致力於普及 AI 識讀能力。",
+                footerSub: "基於 Google TechAI、OpenAI Cookbook 和社群最佳實踐的概念。",
+                resOpen: "開啟資源"
+            },
+            ja: {
+                appTitle: "プロンプト・クラフト",
+                navBuilder: "ビルダー",
+                navStrategies: "戦略ガイド",
+                navLibrary: "ライブラリ",
+                heroBadge: "非エンジニア向け",
+                heroTitle: "生成AIの力を",
+                heroTitleHighlight: "解き放つ",
+                heroDesc: "AIを使いこなすのにPythonは不要です。「プロンプトエンジニアリング」とは、明確なコミュニケーションの技術に過ぎません。マーケター、ライター、アナリスト...誰でも使える実践的な知識を提供します。",
+                btnExplore: "リソースを見る",
+                btnBuilder: "ビルダーを試す",
+                
+                // Visual Guide
+                guideTitle: "このツールの使い方",
+                guideStep1Title: "空欄を埋める",
+                guideStep1Desc: "ビルダーに役割、タスク、背景を入力します。",
+                guideStep2Title: "自動組み立て",
+                guideStep2Desc: "入力がプロフェッショナルな形式に構築されます。",
+                guideStep3Title: "コピーして使用",
+                guideStep3Desc: "結果をChatGPTやClaudeにコピーします。",
+
+                builderTitle: "完璧なプロンプトの解剖学",
+                builderDesc: "優れたプロンプトは魔法ではなく、公式です。失敗するプロンプトの多くは、4つの柱のいずれかが欠けています。コンテキスト、ペルソナ、制約を追加することで、基本的なリクエストがどのように変化するか体験してください。",
+                builderFormTitle: "1. プロンプトを作成",
+                
+                // Accordion Headers
+                sectContext: "🌍 コンテキストと背景 (任意)",
+                sectRefine: "✨ 形式と例示 (任意)",
+
+                labelPersona: "🎭 ペルソナ (誰が)",
+                helpPersona: "トーンと専門レベルを設定するための役割。",
+                phPersona: "例：熟練のコピーライター",
+                labelTask: "⚡ タスク (何を)",
+                helpTask: "AIに実行させたい核となるアクション。",
+                phTask: "例：コーヒーに関するブログ記事を書く",
+                
+                // Builder Labels
+                labelBackground: "背景情報",
+                labelObjective: "目的・動機",
+                labelCustom: "補足情報",
+                labelExamples: "📚 例示 (Few-Shot)",
+                
+                helpBackground: "現在の状況や関連する経緯は何ですか？",
+                phBackground: "例：東京で新しいビーガンカフェをオープンします。",
+                helpObjective: "なぜこれが必要なのですか？最終的な目標は？",
+                phObjective: "例：若手社会人を惹きつけ、来店数を増やすため。",
+                helpCustom: "特定の制約、トーンのガイド、または追加の詳細。",
+                phCustom: "例：専門用語を避け、熱心なトーンで。",
+                helpExamples: "AIを導くために、入力→出力の例を1〜2個提供します。",
+                phExamples: "例：入力：嬉しい、出力：😊 | 入力：悲しい、出力：😢",
+                
+                labelFormat: "📏 フォーマット (どのように)",
+                helpFormat: "出力スタイルや長さの制約。",
+                phFormat: "例：箇条書き、200文字以内",
+                
+                outputTitle: "生成されたプロンプト",
+                outputPlaceholder: "左側に入力して、プロンプトを構築しましょう...",
+                btnCopy: "プロンプトをコピー",
+                msgCopied: "コピーしました！",
+                scoreLabel: "完成度スコア",
+                stratTitle: "プロンプト戦略",
+                stratDesc: "タスクによってアプローチは異なります。単純な質問（ゼロショット）から例示（フューショット）へと移行することで、結果は劇的に改善します。",
+                btnZero: "🎯 ゼロショット",
+                btnFew: "📚 フューショット (例示)",
+                btnChain: "⛓️ 思考の連鎖 (CoT)",
+                labelExample: "使用例",
+                libTitle: "非プログラマー向けライブラリ",
+                libDesc: "一般の方、マーケター、愛好家向けに厳選されたホワイトペーパー、ディレクトリ、およびインタラクティブツール。",
+                filterAll: "すべて",
+                filterGuides: "📚 ガイド & 白書",
+                filterTools: "🛠️ ツール & ディレクトリ",
+                filterCourses: "🎓 講座",
+                footerCredit: "AIリテラシーの民主化のために作成されました。",
+                footerSub: "Google TechAI、OpenAI Cookbook、およびコミュニティのベストプラクティスに基づいています。",
+                resOpen: "リソースを開く"
+            }
+        };
+
+        // --- Data: Dynamic Content ---
+        let currentLang = 'en';
+
+        const getResources = (lang) => [
+            {
+                title: lang === 'zh' ? "Google 提示工程白皮書" : lang === 'ja' ? "Google プロンプトエンジニアリング白書" : "Google Prompt Engineering Whitepaper",
+                type: "guide",
+                desc: lang === 'zh' ? "將技術指南簡化為通俗易懂的版本。涵蓋結構、迭代和最佳實踐。" : lang === 'ja' ? "技術的なガイドを一般向けに簡略化。構造、反復、ベストプラクティスをカバー。" : "A comprehensive technical guide simplified for general understanding. Covers structure, iteration, and best practices.",
+                tag: lang === 'zh' ? "必讀" : lang === 'ja' ? "必読" : "Essential Read",
+                link: "https://www.gptaiflow.com/assets/files/2025-01-18-pdf-1-TechAI-Goolge-whitepaper_Prompt%20Engineering_v4-af36dcc7a49bb7269a58b1c9b89a8ae1.pdf"
+            },
+            {
+                title: "Lovable Prompt Directory",
+                type: "tool",
+                desc: lang === 'zh' ? "視覺化、可複製貼上的高品質提示詞庫。無需從頭開始撰寫，直接參考優秀範例。" : lang === 'ja' ? "視覚的でコピペ可能な高品質プロンプトライブラリ。ゼロから書かずに優れた例を参照できます。" : "A visual, copy-paste library of high-quality prompts. Excellent for seeing 'good' prompts in action without writing them from scratch.",
+                tag: lang === 'zh' ? "範本庫" : lang === 'ja' ? "テンプレート" : "Template Library",
+                link: "https://prompt-directory-fh.lovable.app/"
+            },
+            {
+                title: "Learn Prompting",
+                type: "course",
+                desc: lang === 'zh' ? "最大的免費開源 AI 溝通課程。從「什麼是 AI」到進階技巧手把手教學。" : lang === 'ja' ? "最大の無料オープンソースAI通信講座。「AIとは」から高度なテクニックまで。" : "The largest free, open-source curriculum for communicating with AI. Takes you from 'What is AI?' to advanced techniques.",
+                tag: lang === 'zh' ? "免費課程" : lang === 'ja' ? "無料講座" : "Free Course",
+                link: "https://learnprompting.org/"
+            },
+            {
+                title: "OpenAI Cookbook",
+                type: "guide",
+                desc: lang === 'zh' ? "雖然稍具技術性，但「提示指南」部分提供了與 GPT 模型對話的黃金法則。" : lang === 'ja' ? "やや技術的ですが、「プロンプトガイド」セクションはGPTモデルとの対話の黄金律を提供します。" : "While slightly technical, the 'Prompting Guide' section provides the gold standard rules for talking to GPT models.",
+                tag: lang === 'zh' ? "最佳實踐" : lang === 'ja' ? "ベストプラクティス" : "Best Practices",
+                link: "https://cookbook.openai.com/"
+            },
+            {
+                title: "FlowGPT",
+                type: "tool",
+                desc: lang === 'zh' ? "大型社群畫廊，用戶分享並投票選出最佳提示詞。適合尋找創意或利基用例。" : lang === 'ja' ? "ユーザーがプロンプトを共有し投票する巨大なコミュニティギャラリー。創造的な用途を見つけるのに最適。" : "A massive community gallery where users share and vote on prompts. Great for finding creative or niche use-cases.",
+                tag: lang === 'zh' ? "社群" : lang === 'ja' ? "コミュニティ" : "Community",
+                link: "https://flowgpt.com/"
+            },
+            {
+                title: "Anthropic Prompt Library",
+                type: "guide",
+                desc: lang === 'zh' ? "專為 Claude 設計，但「XML 標籤」和清晰度原則適用於所有模型。極佳的結構範例。" : lang === 'ja' ? "Claude向けですが、「XMLタグ」や明確さの原則はすべてに適用されます。優れた構造例。" : "Specifically designed for Claude, but the principles of 'XML tags' and clarity apply everywhere. Excellent structure examples.",
+                tag: lang === 'zh' ? "資料庫" : lang === 'ja' ? "ライブラリ" : "Library",
+                link: lang === 'zh' ? "https://platform.claude.com/docs/zh-TW/resources/prompt-library/library" : lang === 'ja' ? "https://platform.claude.com/docs/ja/resources/prompt-library/library" : "https://platform.claude.com/docs/en/resources/prompt-library/library"
+            }
+        ];
+
+        const getStrategies = (lang) => ({
+            zero: {
+                title: lang === 'zh' ? "零樣本提示 (Zero-Shot)" : lang === 'ja' ? "ゼロショット・プロンプティング" : "Zero-Shot Prompting",
+                desc: lang === 'zh' ? "要求 AI 做某事但不給任何範例。適合快速查詢事實，但不適合複雜的風格模仿。" : lang === 'ja' ? "例を示さずにAIに何かを要求すること。素早い事実確認には良いが、複雑なスタイル模倣には不向き。" : "Asking the AI to do something without giving any examples. Good for quick facts, but often leads to generic results.",
+                example: lang === 'zh' ? '"寫一則關於 AI 的推文。"' : lang === 'ja' ? '"AIについてのツイートを書いて。"' : '"Write a tweet about AI."'
+            },
+            few: {
+                title: lang === 'zh' ? "少樣本提示 (Few-Shot)" : lang === 'ja' ? "フューショット・プロンプティング" : "Few-Shot Prompting",
+                desc: lang === 'zh' ? "提供 1-3 個輸入和預期輸出的範例。這能顯著引導 AI 的風格和格式。" : lang === 'ja' ? "入力と期待される出力の例を1〜3個提供する。これによりAIのスタイルと形式が大幅に導かれます。" : "Providing 1-3 examples of input and desired output. This significantly guides the AI's style and format.",
+                example: lang === 'zh' ? '"推文 1: AI 很酷！ #科技\n推文 2: 機器人來了。 #未來\n任務: 寫一則關於 AI 的推文。"' : lang === 'ja' ? '"ツイート1: AIすごい！ #tech\nツイート2: ロボットが来るぞ。 #future\nタスク: AIについてのツイートを書いて。"' : '"Tweet 1: AI is cool! #tech\nTweet 2: Robots are here. #future\nTask: Write a tweet about AI."'
+            },
+            chain: {
+                title: lang === 'zh' ? "思維鏈 (Chain of Thought)" : lang === 'ja' ? "思考の連鎖 (Chain of Thought)" : "Chain of Thought",
+                desc: lang === 'zh' ? "要求 AI「一步步思考」或在給出答案前解釋推理過程。對數學和邏輯至關重要。" : lang === 'ja' ? "AIに「ステップバイステップで考える」よう求める、または回答の前に推論を説明させる。数学や論理に不可欠。" : "Asking the AI to 'think step by step' or explain its reasoning before giving the answer. Crucial for math and logic.",
+                example: lang === 'zh' ? '"判斷這個論點是否合乎邏輯。一步步解釋你的推理，然後得出結論。"' : lang === 'ja' ? '"この議論が論理的か判断して。推論をステップごとに説明し、結論を出して。"' : '"Determine if this argument is logical. Explain your reasoning step-by-step, then conclude."'
+            }
+        });
+
+        // --- Init Function ---
+        let currentStrategyKey = 'zero';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Default Language
+            changeLanguage('en'); 
+            setupBuilderListeners();
+        });
+
+        // --- Core: Language Switching Logic ---
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            // 1. Update Static Text
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+
+            // 2. Update Placeholders
+            document.getElementById('inputPersona').placeholder = t.phPersona;
+            document.getElementById('inputTask').placeholder = t.phTask;
+            document.getElementById('inputBackground').placeholder = t.phBackground;
+            document.getElementById('inputObjective').placeholder = t.phObjective;
+            document.getElementById('inputCustom').placeholder = t.phCustom;
+            document.getElementById('inputFormat').placeholder = t.phFormat;
+            document.getElementById('inputExamples').placeholder = t.phExamples;
+
+            // 3. Update Label in Nav
+            const langLabels = { en: "English", zh: "繁體中文", ja: "日本語" };
+            document.getElementById('currentLangLabel').textContent = langLabels[lang];
+
+            // 4. Update Dynamic Sections
+            renderResources('all');
+            updateStrategy(currentStrategyKey);
+            
+            // Re-run builder to update localized prompts (if any content exists)
+            updateBuilderOutput();
+        }
+
+        // --- 1. Resource Grid Logic ---
+        function renderResources(filter) {
+            const grid = document.getElementById('resourceGrid');
+            grid.innerHTML = '';
+            
+            const localizedResources = getResources(currentLang);
+            const filtered = filter === 'all' ? localizedResources : localizedResources.filter(r => r.type === filter);
+            const t = translations[currentLang];
+
+            filtered.forEach(res => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-xl border border-stone-200 hover:shadow-md transition-all group flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-2 py-1 bg-stone-100 text-stone-600 text-xs font-bold uppercase rounded tracking-wide group-hover:bg-teal-100 group-hover:text-teal-800 transition-colors">${res.type}</span>
+                        <span class="text-xl group-hover:scale-110 transition-transform">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-stone-900 mb-2">${res.title}</h3>
+                    <p class="text-stone-500 text-sm mb-4 flex-grow">${res.desc}</p>
+                    <div class="pt-4 border-t border-stone-100 flex justify-between items-center">
+                        <span class="text-xs font-medium text-stone-400">🏷️ ${res.tag}</span>
+                        <a href="${res.link}" target="_blank" class="text-sm font-bold text-teal-600 hover:text-teal-700">${t.resOpen}</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterResources(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if(btn.dataset.filter === type) {
+                    btn.classList.remove('bg-white', 'text-stone-600', 'border-stone-300');
+                    btn.classList.add('bg-stone-800', 'text-white', 'border-transparent');
+                } else {
+                    btn.classList.add('bg-white', 'text-stone-600', 'border-stone-300');
+                    btn.classList.remove('bg-stone-800', 'text-white', 'border-transparent');
+                }
+            });
+            renderResources(type);
+        }
+
+        // --- 2. Strategy Tab Logic ---
+        function updateStrategy(key) {
+            currentStrategyKey = key;
+            const data = getStrategies(currentLang)[key];
+            
+            const titleEl = document.getElementById('stratContentTitle');
+            const descEl = document.getElementById('stratContentDesc');
+            const exEl = document.getElementById('stratContentExample');
+            
+            if(titleEl) titleEl.textContent = data.title;
+            if(descEl) descEl.textContent = data.desc;
+            if(exEl) exEl.textContent = data.example;
+
+            document.querySelectorAll('.strategy-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-50', 'text-teal-800', 'border-teal-200');
+                btn.classList.add('border-transparent', 'text-stone-600');
+            });
+            const activeBtn = document.getElementById(`btn-${key}`);
+            if(activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-stone-600');
+                activeBtn.classList.add('bg-teal-50', 'text-teal-800', 'border-teal-200');
+            }
+        }
+
+        // --- 3. Builder Logic ---
+        function setupBuilderListeners() {
+            const inputs = ['inputPersona', 'inputTask', 'inputBackground', 'inputObjective', 'inputCustom', 'inputFormat', 'inputExamples'];
+            inputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', updateBuilderOutput);
+            });
+        }
+
+        function updateBuilderOutput() {
+            const persona = document.getElementById('inputPersona').value.trim();
+            const task = document.getElementById('inputTask').value.trim();
+            const background = document.getElementById('inputBackground').value.trim();
+            const objective = document.getElementById('inputObjective').value.trim();
+            const custom = document.getElementById('inputCustom').value.trim();
+            const format = document.getElementById('inputFormat').value.trim();
+            const examples = document.getElementById('inputExamples').value.trim();
+
+            let outputHTML = '';
+            // Points: Persona(1), Task(1), Context(1 if any of 3), Format(1 if either format or example)
+            let scorePoints = 0;
+
+            const p = {
+                en: { 
+                    role: "# ROLE", 
+                    bg: "# BACKGROUND", 
+                    obj: "# OBJECTIVE",
+                    custom: "# ADDITIONAL CONTEXT",
+                    task: "# TASK", 
+                    format: "# FORMAT", 
+                    ex: "# EXAMPLES (FEW-SHOT)",
+                    act: "Act as a", 
+                    req: "Please provide the response as:",
+                    exIntro: "Use these examples to understand the desired style:"
+                },
+                zh: { 
+                    role: "# 角色", 
+                    bg: "# 背景資訊", 
+                    obj: "# 目的與動機", 
+                    custom: "# 補充資訊",
+                    task: "# 任務", 
+                    format: "# 格式", 
+                    ex: "# 範例 (FEW-SHOT)",
+                    act: "請扮演", 
+                    req: "請以下列格式回答：",
+                    exIntro: "請參考以下範例以了解預期的風格："
+                },
+                ja: { 
+                    role: "# 役割", 
+                    bg: "# 背景", 
+                    obj: "# 目的", 
+                    custom: "# 補足情報",
+                    task: "# タスク", 
+                    format: "# 形式", 
+                    ex: "# 例示 (FEW-SHOT)",
+                    act: "あなたは", 
+                    req: "以下の形式で回答してください：",
+                    exIntro: "以下の例を参考にスタイルを理解してください："
+                }
+            };
+            const txt = p[currentLang];
+
+            if (persona) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.role}</span>${txt.act} ${persona}.<br><br>`;
+                scorePoints++;
+            }
+            
+            // Context Logic (Combined score)
+            let contextAdded = false;
+            if (background) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.bg}</span>${background}<br><br>`;
+                contextAdded = true;
+            }
+            if (objective) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.obj}</span>${objective}<br><br>`;
+                contextAdded = true;
+            }
+            if (custom) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.custom}</span>${custom}<br><br>`;
+                contextAdded = true;
+            }
+            if (contextAdded) scorePoints++;
+
+            if (task) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.task}</span>${task}<br><br>`;
+                scorePoints++;
+            }
+
+            // Output / Format Logic
+            let outputAdded = false;
+            if (examples) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.ex}</span>${txt.exIntro}<br>${examples}<br><br>`;
+                outputAdded = true;
+            }
+            if (format) {
+                outputHTML += `<span class="text-teal-300 font-bold block mb-1">${txt.format}</span>${txt.req} ${format}`;
+                outputAdded = true;
+            }
+            if (outputAdded) scorePoints++;
+
+
+            const outputBlock = document.getElementById('outputBlock');
+            const placeholderText = translations[currentLang].outputPlaceholder;
+
+            if (outputHTML === '') {
+                outputBlock.innerHTML = `<span class="text-stone-500 italic">${placeholderText}</span>`;
+                document.getElementById('scoreText').textContent = '0%';
+                document.getElementById('progressBar').style.width = '0%';
+            } else {
+                outputBlock.innerHTML = outputHTML;
+                const score = (scorePoints / 4) * 100;
+                document.getElementById('scoreText').textContent = `${score}%`;
+                document.getElementById('progressBar').style.width = `${score}%`;
+                
+                const bar = document.getElementById('progressBar');
+                if(score < 50) bar.className = "bg-red-400 h-2 rounded-full transition-all duration-500";
+                else if(score < 100) bar.className = "bg-yellow-400 h-2 rounded-full transition-all duration-500";
+                else bar.className = "bg-teal-500 h-2 rounded-full transition-all duration-500";
+            }
+        }
+
+        // --- 4. Copy to Clipboard ---
+        function copyToClipboard() {
+            const outputBlock = document.getElementById('outputBlock');
+            // We need to copy the *text* representation, respecting newlines
+            // innerText usually handles <br> as newline.
+            const textToCopy = outputBlock.innerText;
+
+            if (!textToCopy || textToCopy.includes(translations[currentLang].outputPlaceholder)) {
+                // Nothing to copy
+                return;
+            }
+
+            // Create a temporary textarea to copy from (safest cross-browser method without permissions API)
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            
+            // Ensure it's not visible but part of the DOM
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "0";
+            document.body.appendChild(textArea);
+            
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if(successful) {
+                    showToast();
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('toast-visible'); // Reset animation
+            void toast.offsetWidth; // Trigger reflow
+            toast.classList.add('toast-visible');
+        }
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+    </script>
+</body>
+</html>
